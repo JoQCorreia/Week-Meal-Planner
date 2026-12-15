@@ -11,9 +11,9 @@ function App() {
   } else {
     return (
       <main className='flex h-dvh justify-center items-center bg-gray-100'>
-        <div className='grid grid-cols-3 grid-rows-4 m-px rounded-xl outline-7 outline-[#e2dbc3] max-w-9/10 h-19/20 max-h-237.5 overflow-clip'>
+        <div className='grid grid-cols-3 grid-rows-4 m-px w-dvw h-dvh max-w-120 max-h-260 overflow-clip  rounded-xl outline-7 outline-[#e2dbc3] '>
 
-          <img src="./GUIbg.png" className='flex grow col-span-full row-span-full h-dvh' />
+          <img src="./GUIbg.png" className='flex grow col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
           <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
 
             <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
