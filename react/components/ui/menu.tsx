@@ -2,7 +2,7 @@ import {
     Table,
     TableBody,
     //TableCaption,
-    TableCell,
+    //TableCell,
     //TableHead,
     //TableHeader,
     TableRow,
@@ -10,12 +10,13 @@ import {
 
 import { Calendar } from "./calendar"
 
-import { Draggable } from "react-drag-reorder";
+//import { Draggable } from "react-drag-reorder";
 import { useState } from "react";
 
 export function Menu(menu: any) {
     console.log(menu) // TODO: remove after testing
     const [date, setDate] = useState<boolean>(false)
+    setDate(true)
 
     return (
         <div className="flex h-dvh justify-center items-center bg-gray-100">
