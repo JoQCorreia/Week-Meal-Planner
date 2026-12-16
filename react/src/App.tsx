@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './App.css'
-import { Menu } from './menu'
+import { Menu } from '../components/ui/menu'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
