@@ -1,5 +1,7 @@
 import express from "express";
 import ViteExpress from "vite-express";
+import { env } from 'node:process';
 const app = express();
 app.get("/data", (_, res) => res.send({ hello: "Hello from express typèscript!" }));
-ViteExpress.listen(app, 8080, () => console.log("Server is listening..."));
+const server = app.listen(env.PORT || 8080);
+ViteExpress.bind(app, server, () => console.log("Server is listening..."));
