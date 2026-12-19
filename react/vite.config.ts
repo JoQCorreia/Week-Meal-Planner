@@ -6,6 +6,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ["raspberrypi.tailb8cef8.ts.net"]
+    allowedHosts: ["menudasemana.tailb8cef8.ts.net"]
   }
 })
