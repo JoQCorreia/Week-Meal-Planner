@@ -9,4 +9,6 @@ app.get("/data", (_, res) => res.send({ hello: "Hello from express typèscript!"
 
 const server = app.listen(env.PORT || 8080,)
 
+ViteExpress.config({ mode: "production" })
+
 ViteExpress.bind(app, server, () => console.log("Server is listening...")); 
