@@ -6,7 +6,7 @@ import { useMediaQuery } from 'react-responsive'
 function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const isDesktopOrLaptop = useMediaQuery({
-    query: '(min-width: 700px)'
+    query: '(min-width: 480px)'
   })
 
   const bgFormat = format(isDesktopOrLaptop)

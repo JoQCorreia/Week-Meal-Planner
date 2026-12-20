@@ -14,7 +14,7 @@ import { Button } from "./button"
 //import { Draggable } from "react-drag-reorder";
 import { useState } from "react";
 
-export function Menu(menu: any) {
+export function Menu({ menu, mediaQuery }: any) {
     console.log(menu) // TODO: remove after testing
     //const [date, setDate] = useState<boolean>(false)
     const date = false
@@ -42,7 +42,7 @@ export function Menu(menu: any) {
     return (
         <div className="flex h-dvh justify-center items-center bg-gray-100">
 
-            <div className="flex flex-col m-px rounded-xl outline-7 outline-[#e2dbc3] max-w-120 max-h-260 h-dvh w-dvw bg-[#7b912d] overflow-x-clip">
+            <div className={`flex flex-col m-px ${mediaQuery} bg-[#7b912d] overflow-x-clip`}>
 
                 <div className="flex flex-col justify-center min-h-1/10 items-center bg-[#ccc5b0] border-[#bd972e] border-b-4 ">
                     <p className="flex"> {Calendar(date)}</p>
@@ -57,6 +57,6 @@ export function Menu(menu: any) {
                     </TableBody>
                 </Table>
             </div>
-        </div>
+        </div >
     )
 }
