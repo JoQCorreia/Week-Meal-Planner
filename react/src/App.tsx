@@ -6,20 +6,22 @@ import { useMediaQuery } from 'react-responsive'
 function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const isDesktopOrLaptop = useMediaQuery({
-    query: '(min-width: 1224px)'
+    query: '(min-width: 700px)'
   })
 
   const bgFormat = format(isDesktopOrLaptop)
 
 
+
+
   if (menuOpen) {
-    return < Menu menu={setMenuOpen} />
+    return < Menu menu={setMenuOpen} mediaQuery={bgFormat} />
   } else {
     return (
       <main className='flex h-dvh justify-center items-center bg-gray-100'>
-        <div className={`grid grid-cols-3 grid-rows-4 m-px w-dvw h-dvh ${bgFormat} overflow-clip rounded-xl outline-7 outline-[#e2dbc3]`}>
+        <div className={`grid grid-cols-3 grid-rows-4 m-px ${bgFormat} overflow-clip`}>
 
-          <img src="./src/assets/GUIf2.png" className='flex grow col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
+          <img src="./src/assets/GUIf2.png" className='flex col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
           <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
 
             <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
@@ -40,12 +42,11 @@ function Button({ onClick }: any) {
 }
 
 function format(query: boolean) {
-  {
-    if (query) {
-      return ('max-w-[380px] max-h-[800px]')
-    } else {
-      return ('max-w-120 max-h-260')
-    }
+
+  if (query) {
+    return ('max-h-[1200px] h-[98dvh] w-[47.5dvh] rounded-xl outline-7 outline-[#e2dbc3]')
+  } else {
+    return ('w-dvw h-dvh max-w-120 max-h-260')
   }
 
 }
