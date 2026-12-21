@@ -3,6 +3,7 @@ import './App.css'
 import { Menu } from '../components/ui/menu'
 import { useMediaQuery } from 'react-responsive'
 import bgImg from './assets/GUIf2.png'
+import chefeSilva from './assets/GUI2.svg'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
@@ -22,7 +23,7 @@ function App() {
       <main className='flex h-dvh justify-center items-center bg-gray-100'>
         <div className={`grid grid-cols-3 grid-rows-4 m-px ${bgFormat} overflow-clip`}>
 
-          <img src={bgImg} className='flex col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
+          <img src={bgImg} className={`flex col-span-full row-span-full ${bgFormat}`} />
           <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
 
             <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
@@ -30,8 +31,10 @@ function App() {
             </div>
 
           </div>
+          <img src={chefeSilva} className='flex row-start-1 row-end-2 col-start-3 col-end-3 w-25/10 min-h-64 min-w-64 max-w-dvw max-h-dvh justify-self-end' />
 
         </div>
+
       </main >
     )
   }
@@ -45,7 +48,7 @@ function Button({ onClick }: any) {
 function format(query: boolean) {
 
   if (query) {
-    return ('max-h-[1200px] h-[98dvh] w-[47.5dvh] rounded-xl outline-7 outline-[#e2dbc3]')
+    return ('max-h-[1200px] max-w-[570px] h-[98dvh] w-[47.5dvh] rounded-xl outline-7 outline-[#e2dbc3]')
   } else {
     return ('w-dvw h-dvh max-w-120 max-h-260')
   }
