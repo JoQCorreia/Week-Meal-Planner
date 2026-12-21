@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { Menu } from '../components/ui/menu'
 import { useMediaQuery } from 'react-responsive'
+import bgImg from './assets/GUIf2.png'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
@@ -21,7 +22,7 @@ function App() {
       <main className='flex h-dvh justify-center items-center bg-gray-100'>
         <div className={`grid grid-cols-3 grid-rows-4 m-px ${bgFormat} overflow-clip`}>
 
-          <img src="./src/assets/GUIf2.png" className='flex col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
+          <img src={bgImg} className='flex col-span-full row-span-full h-dvh w-dvw max-w-120 max-h-260' />
           <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
 
             <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
