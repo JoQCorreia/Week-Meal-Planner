@@ -17,7 +17,7 @@ export function Calendar(today: boolean) {
         }
 
 
-        return `Semana de ${date.weekDay.replace(date.weekDay.slice(0, 1), date.weekDay.slice(0, 1).toUpperCase())}, ${weekFormat[2].value} de ${date.month.replace(date.month.slice(0, 1), date.month.slice(0, 1).toUpperCase())} de ${weekFormat[6].value}`
+        return `${date.weekDay.replace(date.weekDay.slice(0, 1), date.weekDay.slice(0, 1).toUpperCase())}, ${weekFormat[2].value} de ${date.month.replace(date.month.slice(0, 1), date.month.slice(0, 1).toUpperCase())} de ${weekFormat[6].value}`
 
     } else {
 
@@ -32,7 +32,7 @@ export function Calendar(today: boolean) {
 
         }
 
-        return `Semana de ${date.weekDay.replace(date.weekDay.slice(0, 1), date.weekDay.slice(0, 1).toUpperCase())}, ${weekFormat[2].value} de ${date.month.replace(date.month.slice(0, 1), date.month.slice(0, 1).toUpperCase())} de ${weekFormat[6].value}`
+        return `${date.weekDay.replace(date.weekDay.slice(0, 1), date.weekDay.slice(0, 1).toUpperCase())}, ${weekFormat[2].value} de ${date.month.replace(date.month.slice(0, 1), date.month.slice(0, 1).toUpperCase())} de ${weekFormat[6].value}`
 
     }
 }

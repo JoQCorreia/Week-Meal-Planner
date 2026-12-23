@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { Menu } from '../components/ui/menu'
 import { useMediaQuery } from 'react-responsive'
-import bgImg from './assets/GUIf2.png'
+import bgImg from './assets/GUIf2.webp'
 import chefeSilva from './assets/GUI2.svg'
 
 function App() {
@@ -14,30 +14,24 @@ function App() {
   const bgFormat = format(isDesktopOrLaptop)
 
 
+  return (
+    <main className='flex h-dvh justify-center items-center bg-gray-100'>
+      <div className={`grid grid-cols-3 grid-rows-4 m-px ${bgFormat} overflow-clip`}>
+        {menuOpen && < Menu open={menuOpen} />}
+        <img src={bgImg} className={`flex col-span-full row-span-full ${bgFormat}`} fetchPriority='high' />
+        <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
 
-
-  if (menuOpen) {
-    return < Menu menu={setMenuOpen} mediaQuery={bgFormat} />
-  } else {
-    return (
-      <main className='flex h-dvh justify-center items-center bg-gray-100'>
-        <div className={`grid grid-cols-3 grid-rows-4 m-px ${bgFormat} overflow-clip`}>
-
-          <img src={bgImg} className={`flex col-span-full row-span-full ${bgFormat}`} />
-          <div className='bg-[#7b912d] row-span-full row-start-4 row-end-4 col-start-1 col-end-4 h-7/10 self-end'>
-
-            <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
-              <Button onClick={() => setMenuOpen(true)}></Button>
-            </div>
-
+          <div className='flex self-start bg-[#ccc5b0] h-3/10 border-[#bd972e] border-y-4 justify-center'>
+            <Button onClick={() => setMenuOpen(true)}></Button>
           </div>
-          <img src={chefeSilva} className='flex row-start-1 row-end-2 col-start-3 col-end-3 w-25/10 min-h-64 min-w-64 max-w-dvw max-h-dvh justify-self-end' />
 
         </div>
+        <img src={chefeSilva} className='flex row-start-1 row-end-2 col-start-3 col-end-3 w-25/10 min-h-64 min-w-64 max-w-dvw max-h-dvh justify-self-end' />
 
-      </main >
-    )
-  }
+      </div>
+
+    </main >
+  )
 }
 
 function Button({ onClick }: any) {

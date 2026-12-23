@@ -8,14 +8,24 @@ import {
     TableRow,
 } from "./table"
 
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    //DialogTrigger,
+} from "./dialog"
+
 import { Calendar } from "./calendar"
-import { Button } from "./button"
+import { Button } from "./buttonMenu"
 
 //import { Draggable } from "react-drag-reorder";
 import { useState } from "react";
 
-export function Menu({ menu, mediaQuery }: any) {
-    console.log(menu) // TODO: remove after testing
+
+export function Menu({ open }: any) {
+
     //const [date, setDate] = useState<boolean>(false)
     const date = false
     const [data, setData] = useState<any>()
@@ -40,15 +50,18 @@ export function Menu({ menu, mediaQuery }: any) {
 
 
     return (
-        <div className="flex h-dvh justify-center items-center bg-gray-100">
 
-            <div className={`flex flex-col m-px ${mediaQuery} bg-[#7b912d] overflow-x-clip`}>
+        <Dialog open={open}>
+            <DialogContent className="bg-[#7b912d] p-2">
 
-                <div className="flex flex-col justify-center min-h-1/10 items-center bg-[#ccc5b0] border-[#bd972e] border-b-4 ">
-                    <p className="flex"> {Calendar(date)}</p>
-                    <Button className="flex " onClick={getData}>{data}</Button>
-                </div>
+                <DialogHeader className="">
+                    <div className="rounded-3xl bg-[#ccc5b0] border-[#bd972e] border-b-4 gap-4">
+                        <DialogTitle className="flex justify-center mt-4">Semana</DialogTitle>
+                        <p className="flex justify-center"> {Calendar(date)}</p>
+                        <Button className="" onClick={getData}>{data}</Button>
+                    </div>
 
+                </DialogHeader>
                 <Table>
                     <TableBody>
                         <TableRow>
@@ -56,7 +69,7 @@ export function Menu({ menu, mediaQuery }: any) {
                         </TableRow>
                     </TableBody>
                 </Table>
-            </div>
-        </div >
+            </DialogContent>
+        </Dialog>
     )
 }
