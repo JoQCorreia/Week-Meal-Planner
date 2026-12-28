@@ -65,12 +65,13 @@ export function Menu({ open }: any) {
                     <div className="rounded-3xl bg-[#ccc5b0] border-[#bd972e] border-b-4 gap-4">
                         <DialogTitle className="flex justify-center mt-4">Semana</DialogTitle>
                         <Calendar today={date}></Calendar>
-                        <div><FieldGroup className="max-w-sm justify-items-center" /*hidden={day()}*/>
-                            <Field orientation="horizontal">
-                                <Checkbox className="" onCheckedChange={() => setDate(!date)}></Checkbox>
-                                <FieldLabel htmlFor="terms-checkbox">Começar hoje?</FieldLabel>
-                            </Field>
-                        </FieldGroup>
+                        <div className="grid grid-cols-3 grid-rows-2">
+                            <FieldGroup className="grid col-start-3 col-end-3 row-start-2 row-end-2 " hidden={day()}>
+                                <Field orientation="horizontal" className="pb-1">
+                                    <Checkbox className="" onCheckedChange={() => setDate(!date)}></Checkbox>
+                                    <FieldLabel htmlFor="terms-checkbox">Começar hoje?</FieldLabel>
+                                </Field>
+                            </FieldGroup>
                         </div>
                     </div>
 
@@ -78,13 +79,16 @@ export function Menu({ open }: any) {
                 <Table>
                     <TableBody>
                         <TableRow>
-                            <div>seg</div>
+                            seg
                         </TableRow>
                         <TableRow>
-                            <div>seg</div>
+                            seg
                         </TableRow>
                         <TableRow>
-                            <div>seg</div>
+                            seg
+                        </TableRow>
+                        <TableRow>
+                            seg
                         </TableRow>
                     </TableBody>
                 </Table>
