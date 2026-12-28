@@ -1,35 +1,44 @@
+import { useState } from "react";
 import {
     Table,
     TableBody,
-    //TableCaption,
-    //TableCell,
-    //TableHead,
-    //TableHeader,
     TableRow,
 } from "./table"
 
 import {
     Dialog,
     DialogContent,
-    DialogDescription,
     DialogHeader,
     DialogTitle,
-    //DialogTrigger,
 } from "./dialog"
 
+import {
+    Field,
+    FieldGroup,
+    FieldLabel,
+} from "./field"
+
+import { Checkbox } from "./checkbox"
 import { Calendar } from "./calendar"
-import { Button } from "./buttonMenu"
+import { Temporal } from "@js-temporal/polyfill"
 
 //import { Draggable } from "react-drag-reorder";
-import { useState } from "react";
+
 
 
 export function Menu({ open }: any) {
 
-    //const [date, setDate] = useState<boolean>(false)
-    const date = false
+
     const [data, setData] = useState<any>()
 
+    const day = () => {
+        if (Temporal.Now.plainDateISO().dayOfWeek === 1) {
+            return true
+        } else {
+            return false
+        }
+    }
+    const [date, setDate] = useState<boolean>(day())
 
     async function getData() {
         const dbRoute = "/data";
@@ -47,8 +56,6 @@ export function Menu({ open }: any) {
         }
     }
 
-
-
     return (
 
         <Dialog open={open}>
@@ -57,15 +64,27 @@ export function Menu({ open }: any) {
                 <DialogHeader className="">
                     <div className="rounded-3xl bg-[#ccc5b0] border-[#bd972e] border-b-4 gap-4">
                         <DialogTitle className="flex justify-center mt-4">Semana</DialogTitle>
-                        <p className="flex justify-center"> {Calendar(date)}</p>
-                        <Button className="" onClick={getData}>{data}</Button>
+                        <Calendar today={date}></Calendar>
+                        <div><FieldGroup className="max-w-sm justify-items-center" /*hidden={day()}*/>
+                            <Field orientation="horizontal">
+                                <Checkbox className="" onCheckedChange={() => setDate(!date)}></Checkbox>
+                                <FieldLabel htmlFor="terms-checkbox">Começar hoje?</FieldLabel>
+                            </Field>
+                        </FieldGroup>
+                        </div>
                     </div>
 
                 </DialogHeader>
                 <Table>
                     <TableBody>
                         <TableRow>
-
+                            <div>seg</div>
+                        </TableRow>
+                        <TableRow>
+                            <div>seg</div>
+                        </TableRow>
+                        <TableRow>
+                            <div>seg</div>
                         </TableRow>
                     </TableBody>
                 </Table>

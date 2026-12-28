@@ -5,8 +5,6 @@ import helmet from 'helmet'
 
 const app = express()
 
-//app.use(helmet())
-
 app.get("/data", (_, res) => res.send({ hello: "Hello from express typèscript!" }))
 
 env.NODE_ENV = "development"
@@ -14,7 +12,7 @@ env.NODE_ENV = "development"
 const server = app.listen(env.PORT || 8080,)
 
 if (env.NODE_ENV === "production") {
-
+    app.use(helmet())
     ViteExpress.config({ mode: "production" })
 }
 
