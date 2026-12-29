@@ -7,7 +7,7 @@ export function Calendar({ today }: any) {
 
     if (today) {
 
-        const weekFormat = weekFormatter(present)
+        const weekFormat = weekFormatter(present, "long")
         const date = {
             weekDay: weekFormat[0].value,
             day: weekFormat[2].value,
@@ -23,7 +23,7 @@ export function Calendar({ today }: any) {
 
         const dayToAdd = (8 - present.dayOfWeek)
         const nextMon = present.add({ days: dayToAdd })
-        const weekFormat = weekFormatter(nextMon)
+        const weekFormat = weekFormatter(nextMon, "long")
         const date = {
             weekDay: weekFormat[0].value,
             day: weekFormat[2].value,
@@ -36,4 +36,4 @@ export function Calendar({ today }: any) {
     }
 }
 
-export function weekFormatter(date: Temporal.PlainDate) { return Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).formatToParts(date) }
+export function weekFormatter(date: Temporal.PlainDate, type: "long" | "short" | "narrow" | undefined) { return Intl.DateTimeFormat("pt-PT", { weekday: type, day: "numeric", month: "long", year: "numeric" }).formatToParts(date) }

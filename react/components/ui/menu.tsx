@@ -1,11 +1,5 @@
 import { useState } from "react";
 import {
-    Table,
-    TableBody,
-    TableRow,
-} from "./table"
-
-import {
     Dialog,
     DialogContent,
     DialogHeader,
@@ -40,6 +34,11 @@ export function Menu({ open }: any) {
         }
     }
     const [date, setDate] = useState<boolean>(day())
+
+    const week = weekFormatter(today, "narrow")
+
+    console.log(week[0].value)
+
 
     async function getData() {
         const dbRoute = "/data";
@@ -77,31 +76,10 @@ export function Menu({ open }: any) {
                     </div>
 
                 </DialogHeader>
-                <div className="grid grid-cols-6 grid-rows-16 h-[80dvh] max-h-[80dvh]">
+
+                <div className="grid grid-cols-6 grid-rows-16 h-[70dvh] max-h-[80dvh]">
                     <div className="grid col-span-2 row-span-16 gap-2">
-                        <Draggable>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNDA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNHDA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNKKDA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNSDTRDA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNDJJA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNDAAA
-                            </div>
-                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
-                                SEGUNDTGHGDFA
-                            </div>
-                        </Draggable>
+                        <WeekDay today={today}></WeekDay>
                     </div>
                     <div className="grid col-span-4 row-span-16 size-full">
                         <Draggable>
@@ -128,3 +106,17 @@ export function Menu({ open }: any) {
     )
 }
 
+function WeekDay({ today }: any) {
+    let day = today
+    let week = []
+    for (let i = 0; i < 7; i++) {
+
+        week.push(weekFormatter(day, "short")[0].value)
+        day = day.add({ days: 1 })
+        console.log(i)
+    }
+    console.log(week)
+    return (<>{week.map((day) => <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
+        {day}
+    </div>)}</>)
+}
