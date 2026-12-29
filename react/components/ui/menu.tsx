@@ -19,10 +19,10 @@ import {
 } from "./field"
 
 import { Checkbox } from "./checkbox"
-import { Calendar } from "./calendar"
+import { Calendar, weekFormatter } from "./calendar"
 import { Temporal } from "@js-temporal/polyfill"
 
-//import { Draggable } from "react-drag-reorder";
+import { Draggable } from "react-drag-reorder";
 
 
 
@@ -30,9 +30,10 @@ export function Menu({ open }: any) {
 
 
     const [data, setData] = useState<any>()
+    const today = Temporal.Now.plainDateISO()
 
     const day = () => {
-        if (Temporal.Now.plainDateISO().dayOfWeek === 1) {
+        if (today.dayOfWeek === 1) {
             return true
         } else {
             return false
@@ -76,23 +77,54 @@ export function Menu({ open }: any) {
                     </div>
 
                 </DialogHeader>
-                <Table>
-                    <TableBody>
-                        <TableRow>
-                            seg
-                        </TableRow>
-                        <TableRow>
-                            seg
-                        </TableRow>
-                        <TableRow>
-                            seg
-                        </TableRow>
-                        <TableRow>
-                            seg
-                        </TableRow>
-                    </TableBody>
-                </Table>
+                <div className="grid grid-cols-6 grid-rows-16 h-[80dvh] max-h-[80dvh]">
+                    <div className="grid col-span-2 row-span-16 gap-2">
+                        <Draggable>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNDA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNHDA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNKKDA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNSDTRDA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNDJJA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNDAAA
+                            </div>
+                            <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full">
+                                SEGUNDTGHGDFA
+                            </div>
+                        </Draggable>
+                    </div>
+                    <div className="grid col-span-4 row-span-16 size-full">
+                        <Draggable>
+                            <div>
+                                receRita
+                            </div>
+                            <div>
+                                receitQa
+                            </div>
+                            <div>
+                                reEceita
+                            </div>
+                            <div>
+                                receitaB
+                            </div>
+                            <div>
+                                receitDa
+                            </div>
+                        </Draggable>
+                    </div>
+                </div>
             </DialogContent>
         </Dialog>
     )
 }
+

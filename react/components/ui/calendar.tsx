@@ -2,7 +2,7 @@ import { Intl, Temporal } from "@js-temporal/polyfill"
 
 export function Calendar({ today }: any) {
     const present = Temporal.Now.plainDateISO()
-    const weekFormatter = (date: Temporal.PlainDate) => { return Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).formatToParts(date) }
+
 
 
     if (today) {
@@ -35,3 +35,5 @@ export function Calendar({ today }: any) {
         return (<><p className="flex justify-center">{`${date.weekDay.replace(date.weekDay.slice(0, 1), date.weekDay.slice(0, 1).toUpperCase())}, ${weekFormat[2].value} de ${date.month.replace(date.month.slice(0, 1), date.month.slice(0, 1).toUpperCase())} de ${weekFormat[6].value}`}</p></>)
     }
 }
+
+export function weekFormatter(date: Temporal.PlainDate) { return Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).formatToParts(date) }
