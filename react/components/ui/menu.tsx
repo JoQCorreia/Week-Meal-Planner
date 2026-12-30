@@ -13,7 +13,7 @@ import {
 } from "./field"
 
 import { Checkbox } from "./checkbox"
-import { Calendar, weekFormatter } from "./calendar"
+import { Calendar, weekFormatter, nextMon, present as today } from "./calendar"
 import { Temporal } from "@js-temporal/polyfill"
 
 import { Draggable } from "react-drag-reorder";
@@ -24,21 +24,19 @@ export function Menu({ open }: any) {
 
 
     const [data, setData] = useState<any>()
-    const today = Temporal.Now.plainDateISO()
 
-    const day = () => {
+
+    //Determines if today is a monday so calendar can start here
+    const monday = () => {
         if (today.dayOfWeek === 1) {
             return true
         } else {
             return false
         }
     }
-    const [date, setDate] = useState<boolean>(day())
 
-    const week = weekFormatter(today, "narrow")
-
-    console.log(week[0].value)
-
+    //Sets start date checkbox
+    const [todayStart, setStart] = useState<boolean>(monday())
 
     async function getData() {
         const dbRoute = "/data";
@@ -64,11 +62,11 @@ export function Menu({ open }: any) {
                 <DialogHeader className="">
                     <div className="rounded-3xl bg-[#ccc5b0] border-[#bd972e] border-b-4 gap-4">
                         <DialogTitle className="flex justify-center mt-4">Semana</DialogTitle>
-                        <Calendar today={date}></Calendar>
+                        <Calendar today={todayStart}></Calendar>
                         <div className="grid grid-cols-3 grid-rows-2">
-                            <FieldGroup className="grid col-start-3 col-end-3 row-start-2 row-end-2 " hidden={day()}>
+                            <FieldGroup className="grid col-start-3 col-end-3 row-start-2 row-end-2 " hidden={monday()}>
                                 <Field orientation="horizontal" className="pb-1">
-                                    <Checkbox className="" onCheckedChange={() => setDate(!date)}></Checkbox>
+                                    <Checkbox className="" onCheckedChange={() => setStart(!todayStart)}></Checkbox>
                                     <FieldLabel htmlFor="terms-checkbox">Começar hoje?</FieldLabel>
                                 </Field>
                             </FieldGroup>
@@ -79,7 +77,7 @@ export function Menu({ open }: any) {
 
                 <div className="grid grid-cols-6 grid-rows-16 h-[70dvh] max-h-[80dvh]">
                     <div className="grid col-span-2 row-span-16 gap-2">
-                        <WeekDay today={today}></WeekDay>
+                        <WeekDay todayStart={todayStart}></WeekDay>
                     </div>
                     <div className="grid col-span-4 row-span-16 size-full">
                         <Draggable>
@@ -106,17 +104,29 @@ export function Menu({ open }: any) {
     )
 }
 
-function WeekDay({ today }: any) {
-    let day = today
+function WeekDay({ todayStart }: any) {
+
+    let day: Temporal.PlainDate
+
+    if (todayStart) {
+        day = today
+    } else {
+        day = nextMon
+    }
+
+
     let week = []
     for (let i = 0; i < 7; i++) {
 
         week.push(weekFormatter(day, "short")[0].value)
         day = day.add({ days: 1 })
-        console.log(i)
     }
-    console.log(week)
-    return (<>{week.map((day) => <div className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
-        {day}
-    </div>)}</>)
+
+
+    return (<>{week.map((day) => {
+        day = day.toUpperCase()
+        return <div key={day} className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
+            {day}
+        </div>
+    })}</>)
 }
