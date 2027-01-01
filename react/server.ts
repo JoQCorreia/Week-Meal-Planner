@@ -2,10 +2,11 @@ import express from "express"
 import ViteExpress from "vite-express"
 import { env } from 'node:process'
 import helmet from 'helmet'
+import { recipes } from "./routes/recipes.ts"
 
 const app = express()
 
-app.get("/data", (_, res) => res.send({ hello: "Hello from express typèscript!" }))
+app.get("/recipes", recipes)
 
 env.NODE_ENV = "development"
 

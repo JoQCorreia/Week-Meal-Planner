@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Dialog,
     DialogContent,
@@ -15,16 +15,44 @@ import {
 import { Checkbox } from "./checkbox"
 import { Calendar, weekFormatter, nextMon, present as today } from "./calendar"
 import { Temporal } from "@js-temporal/polyfill"
+import { Reorder } from "motion/react"
 
-import { Draggable } from "react-drag-reorder";
+
 
 
 
 export function Menu({ open }: any) {
 
 
-    const [data, setData] = useState<any>()
+    const [recList, setList] = useState<String[]>([])
 
+    useEffect(() => {
+        const dbRoute = "/recipes";
+        async function fetchingRecipes() {
+            try {
+                const response = await fetch(dbRoute);
+                if (!response.ok) {
+                    throw new Error(`Response status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const list = () => {
+                    let recipes = new Array
+                    result.map((recipe: any) => {
+                        recipes.push(recipe.receita)
+                    })
+                    return recipes
+                }
+
+                setList(list)
+
+            } catch (error: any) {
+                console.error(error.message);
+            }
+        }
+        fetchingRecipes()
+
+    }, [])
 
     //Determines if today is a monday so calendar can start here
     const monday = () => {
@@ -37,22 +65,6 @@ export function Menu({ open }: any) {
 
     //Sets start date checkbox
     const [todayStart, setStart] = useState<boolean>(monday())
-
-    async function getData() {
-        const dbRoute = "/data";
-        try {
-            const response = await fetch(dbRoute);
-            if (!response.ok) {
-                throw new Error(`Response status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            setData(result.hello)
-
-        } catch (error: any) {
-            console.error(error.message);
-        }
-    }
 
     return (
 
@@ -79,31 +91,21 @@ export function Menu({ open }: any) {
                     <div className="grid col-span-2 row-span-16 gap-2">
                         <WeekDay todayStart={todayStart}></WeekDay>
                     </div>
-                    <div className="grid col-span-4 row-span-16 size-full">
-                        <Draggable>
-                            <div>
-                                receRita
-                            </div>
-                            <div>
-                                receitQa
-                            </div>
-                            <div>
-                                reEceita
-                            </div>
-                            <div>
-                                receitaB
-                            </div>
-                            <div>
-                                receitDa
-                            </div>
-                        </Draggable>
-                    </div>
+                    <Reorder.Group values={recList} onReorder={setList} className="grid col-span-4 row-span-16 gap-2">
+                        {recList.map((recipe: any) => {
+
+                            return (<Reorder.Item key={recipe} value={recipe} className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
+                                {recipe}
+                            </Reorder.Item>)
+                        })}
+                    </Reorder.Group>
                 </div>
             </DialogContent>
         </Dialog>
     )
 }
 
+// Creates week day boxes depending on when calendar starts
 function WeekDay({ todayStart }: any) {
 
     let day: Temporal.PlainDate
@@ -125,8 +127,8 @@ function WeekDay({ todayStart }: any) {
 
     return (<>{week.map((day) => {
         day = day.toUpperCase()
-        return <div key={day} className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
+        return (<div key={day} className="grid row-span-2 rounded-3xl bg-[#ccc5b0] size-full place-content-center">
             {day}
-        </div>
+        </div>)
     })}</>)
 }
